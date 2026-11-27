@@ -11,17 +11,42 @@ target_include_directories(ChebyLogic
         ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
 
-add_executable(BinaryTests 
-    tests/BinaryTests.cpp
-)
-target_link_libraries(BinaryTests PRIVATE ChebyLogic)
+include(CTest)
 
-add_executable(UnaryTests
-    tests/UnaryTests.cpp
-)
-target_link_libraries(UnaryTests PRIVATE ChebyLogic)
+block() # Testers
+    add_executable(TernaryTests
+        tests/TernaryTests.cpp
+    )
+    target_link_libraries(TernaryTests PRIVATE ChebyLogic)
 
-add_executable(NullaryTests
-    tests/NullaryTests.cpp
+    add_executable(BinaryTests 
+        tests/BinaryTests.cpp
+    )
+    target_link_libraries(BinaryTests PRIVATE ChebyLogic)
+
+    add_executable(UnaryTests
+        tests/UnaryTests.cpp
+    )
+    target_link_libraries(UnaryTests PRIVATE ChebyLogic)
+
+    add_executable(NullaryTests
+        tests/NullaryTests.cpp
+    )
+    target_link_libraries(NullaryTests PRIVATE ChebyLogic)
+endblock()
+
+set_target_properties(
+    BinaryTests
+    UnaryTests
+    NullaryTests
+    TernaryTests
+    PROPERTIES
+        RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/testers"
 )
-target_link_libraries(NullaryTests PRIVATE ChebyLogic)
+
+if(BUILD_TESTING)
+    add_test(NAME UnaryTests COMMAND UnaryTests)
+    add_test(NAME BinaryTests COMMAND BinaryTests)
+    add_test(NAME NullaryTests COMMAND NullaryTests)
+    add_test(NAME TernaryTests COMMAND TernaryTests)
+endif()
