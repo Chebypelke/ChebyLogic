@@ -1,52 +1,53 @@
-cmake_minimum_required(VERSION 3.20)
+cmake_minimum_required(VERSION 3.25)
 
-project(ChebyLogic LANGUAGES CXX)
+project(ChebyLogic
+    VERSION 0.2.0
+    DESCRIPTION "Header-only logic library"
+    LANGUAGES CXX
+)
 
-set(CMAKE_CXX_STANDARD 23)
-set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+if(PROJECT_IS_TOP_LEVEL AND NOT DEFINED CMAKE_EXPORT_COMPILE_COMMANDS)
+    set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+endif()
 
 add_library(ChebyLogic INTERFACE)
+add_library(ChebyLogic::ChebyLogic ALIAS ChebyLogic)
+target_compile_features(ChebyLogic INTERFACE cxx_std_23)
 target_include_directories(ChebyLogic
     INTERFACE
-        ${CMAKE_CURRENT_SOURCE_DIR}/include
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+        $<INSTALL_INTERFACE:include>
 )
 
-include(CTest)
 
-block() # Testers
-    add_executable(TernaryTests
-        tests/TernaryTests.cpp
-    )
-    target_link_libraries(TernaryTests PRIVATE ChebyLogic)
+option(CHEBYLOGIC_BUILD_TESTS "Build ChebyLogic test suite" ${PROJECT_IS_TOP_LEVEL})
 
-    add_executable(BinaryTests 
-        tests/BinaryTests.cpp
-    )
-    target_link_libraries(BinaryTests PRIVATE ChebyLogic)
+if (CHEBYLOGIC_BUILD_TESTS)
+    include(CTest)
 
-    add_executable(UnaryTests
-        tests/UnaryTests.cpp
-    )
-    target_link_libraries(UnaryTests PRIVATE ChebyLogic)
+    if(BUILD_TESTING)
+        block()
+            set(CHEBYLOGIC_TESTS
+                    NullaryTests 
+                    UnaryTests
+                    BinaryTests
+                    TernaryTests
+            )
 
-    add_executable(NullaryTests
-        tests/NullaryTests.cpp
-    )
-    target_link_libraries(NullaryTests PRIVATE ChebyLogic)
-endblock()
+            foreach(test_name IN LISTS CHEBYLOGIC_TESTS)
+                add_executable(${test_name} "tests/${test_name}.cpp")
 
-set_target_properties(
-    BinaryTests
-    UnaryTests
-    NullaryTests
-    TernaryTests
-    PROPERTIES
-        RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/testers"
-)
+                target_link_libraries(${test_name} 
+                    PRIVATE 
+                        ChebyLogic::ChebyLogic
+                )
 
-if(BUILD_TESTING)
-    add_test(NAME UnaryTests COMMAND UnaryTests)
-    add_test(NAME BinaryTests COMMAND BinaryTests)
-    add_test(NAME NullaryTests COMMAND NullaryTests)
-    add_test(NAME TernaryTests COMMAND TernaryTests)
+                set_target_properties(${test_name} PROPERTIES
+                    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/testers"
+                    CXX_EXTENSIONS OFF
+                )
+            endforeach()
+            
+        endblock()
+    endif()
 endif()
