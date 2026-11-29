@@ -5,6 +5,11 @@ on:
     branches: ["master"]
   pull_request:
     branches: ["master"]
+  release:
+    types: [published]
+
+permissions:
+  contents: write
 
 env:
   BUILD_TYPE: Debug
@@ -14,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Configure CMake
         run: cmake -B ${{github.workspace}}/build -DCMAKE_BUILD_TYPE=${{env.BUILD_TYPE}}
@@ -22,19 +27,15 @@ jobs:
       - name: Build
         run: cmake --build ${{github.workspace}}/build --config ${{env.BUILD_TYPE}} --parallel
 
-      - name: Test
-        working-directory: ${{github.workspace}}/build
-        run: ctest -C ${{env.BUILD_TYPE}} --output-on-failure
-
       - name: Run tests
         working-directory: ${{github.workspace}}/build
         run: |
           set -o pipefail
-          ctest --output-on-failure | tee test-results.txt
+          ctest -C ${{env.BUILD_TYPE}} --output-on-failure | tee test-results.txt
 
       - name: Upload build and test artifacts
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ChebyLogic-${{github.sha}}
           path: |
@@ -42,3 +43,34 @@ jobs:
             build/test-results.txt
           if-no-files-found: warn
           retention-days: 14
+  attach-release-assets:
+    needs: build 
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v6 
+
+      - name: Download test artifacts
+        uses: actions/download-artifact@v5
+        with:
+          name: ChebyLogic-${{github.sha}}
+          path: dist/tests
+
+      - name: Package release archives
+        run: |
+          mkdir -p release-assets
+          mkdir -p staging/ChebyLogic
+          cp -r include staging/ChebyLogic/
+          [-f README.md] && cp README.md staging/ChebyLogic/
+          [-f LICENCE] && cp LICENCE staging/ChebyLogic/
+          tar -czf release-assets/ChebyLogic-${{github.ref_name}}-headers.tar.gz -C staging ChebyLogic
+          (cd staging && zip -rq ../release-assets/ChebyLogic-${{github.ref_name}}-headers.zip ChebyLogic)
+          tar -czf release-assets/ChebyLogic-${{github.ref_name}}-tests-linux.tar.gz -C dist/tests .
+      
+      - name: Upload assets to Github Release 
+        env:
+          GH_TOKEN: ${{secrets.GITHUB_TOKEN}}
+        run: |
+          gh release upload "${{github.ref_name}}" release-assets/* --clobber
+    
