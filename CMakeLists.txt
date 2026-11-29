@@ -22,32 +22,31 @@ target_include_directories(ChebyLogic
 
 option(CHEBYLOGIC_BUILD_TESTS "Build ChebyLogic test suite" ${PROJECT_IS_TOP_LEVEL})
 
-if (CHEBYLOGIC_BUILD_TESTS)
-    include(CTest)
+option(CHEBYLOGIC_BUILD_TESTS "Build ChebyLogic test suite" ${PROJECT_IS_TOP_LEVEL})
 
-    if(BUILD_TESTING)
-        block()
-            set(CHEBYLOGIC_TESTS
-                    NullaryTests 
-                    UnaryTests
-                    BinaryTests
-                    TernaryTests
-            )
+if(CHEBYLOGIC_BUILD_TESTS)
+    enable_testing()
 
-            foreach(test_name IN LISTS CHEBYLOGIC_TESTS)
-                add_executable(${test_name} "tests/${test_name}.cpp")
+    set(CHEBYLOGIC_TESTS
+        NullaryTests
+        UnaryTests
+        BinaryTests
+        TernaryTests
+    )
 
-                target_link_libraries(${test_name} 
-                    PRIVATE 
-                        ChebyLogic::ChebyLogic
-                )
+    foreach(test_name IN LISTS CHEBYLOGIC_TESTS)
+        add_executable(${test_name} "tests/${test_name}.cpp")
 
-                set_target_properties(${test_name} PROPERTIES
-                    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/testers"
-                    CXX_EXTENSIONS OFF
-                )
-            endforeach()
-            
-        endblock()
-    endif()
+        target_link_libraries(${test_name}
+            PRIVATE
+                ChebyLogic::ChebyLogic
+        )
+
+        set_target_properties(${test_name} PROPERTIES
+            RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/testers"
+            CXX_EXTENSIONS OFF
+        )
+
+        add_test(NAME ${test_name} COMMAND ${test_name})
+    endforeach()
 endif()
