@@ -19,9 +19,6 @@ target_include_directories(ChebyLogic
         $<INSTALL_INTERFACE:include>
 )
 
-
-option(CHEBYLOGIC_BUILD_TESTS "Build ChebyLogic test suite" ${PROJECT_IS_TOP_LEVEL})
-
 option(CHEBYLOGIC_BUILD_TESTS "Build ChebyLogic test suite" ${PROJECT_IS_TOP_LEVEL})
 
 if(CHEBYLOGIC_BUILD_TESTS)
