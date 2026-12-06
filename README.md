@@ -1,14 +1,15 @@
-# ChebyLogic - Header-only logic library
+# ChebyLogic - C++ Logic Gates Library
 
 [![ChebyLogic CI](https://github.com/Chebypelke/ChebyLogic/actions/workflows/cmake-single-platform.yml/badge.svg)](https://github.com/Chebypelke/ChebyLogic/actions/workflows/cmake-single-platform.yml)
 
-ChebyLogic is a lightweight, header-only C++ library providing Boolean logic operations. Both the library and its test suite are written in C++23.
+ChebyLogic is a lightweight C++23 library providing Boolean logic operations through a header-only C++ implementation and an optional x86-64 NASM backend.
 
 ## Features
 
-- Header-only architecture.
 - C++23 support.
-- `constexpr` logic gate operations.
+- Header-only C++ implementation.
+- `constexpr` C++ logic gate operations.
+- Optional x86-64 NASM backend.
 - CMake integration.
 - Automated tests with CTest.
 
@@ -22,11 +23,15 @@ ChebyLogic is a lightweight, header-only C++ library providing Boolean logic ope
 
 ```
 ChebyLogic/
-├── include
-│   └── ChebyLogic
-│       ├── ChebyLogic.hpp
+├── include/
+│   └── ChebyLogic/
+│       ├── ASM/
+│       |   ├── detail/
+│       |   └── Gates/
 │       ├── detail/
-│       └── Gates/
+│       ├── Gates/
+│       ├── ChebyLogic.hpp
+│       └── ChebyLogicASM.hpp
 ├── src/
 │   └── asm/
 ├── tests/

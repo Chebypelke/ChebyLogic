@@ -1,8 +1,8 @@
 cmake_minimum_required(VERSION 3.25)
 
 project(ChebyLogic
-    VERSION 0.2.1
-    DESCRIPTION "Header-only logic library"
+    VERSION 0.3.0
+    DESCRIPTION "C++23 logic gates library with optional NASM backend"
     LANGUAGES CXX
 )
 
@@ -21,6 +21,10 @@ target_include_directories(ChebyLogic
 
 option(CHEBYLOGIC_BUILD_TESTS "Build ChebyLogic(C++) test suite" ${PROJECT_IS_TOP_LEVEL})
 option(CHEBYLOGIC_ASM "ChebyLogic ASM backend" ${PROJECT_IS_TOP_LEVEL})
+
+if(CHEBYLOGIC_ASM)
+    option(CHEBYLOGIC_ASM_TESTS "Build ChebyLogic(ASM) test suite" ON)
+endif()
 
 if(CHEBYLOGIC_BUILD_TESTS OR (CHEBYLOGIC_ASM AND CHEBYLOGIC_ASM_TESTS))
     enable_testing()
@@ -52,8 +56,6 @@ if(CHEBYLOGIC_BUILD_TESTS)
 endif()
 
 if(CHEBYLOGIC_ASM)
-    option(CHEBYLOGIC_ASM_TESTS "Build ChebyLogic(ASM) test suite" ON)
-
     enable_language(ASM_NASM)
 
     add_library(ChebyLogic_ASM STATIC
