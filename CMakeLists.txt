@@ -62,6 +62,10 @@ if(CHEBYLOGIC_ASM)
         #src/asm/Binary.asm
         #src/asm/Ternary.asm
     )
+    target_link_libraries(ChebyLogic_ASM
+        PUBLIC
+            ChebyLogic::ChebyLogic
+    )
     add_library(ChebyLogic::ChebyLogic_ASM ALIAS ChebyLogic_ASM)
 
     if(CHEBYLOGIC_ASM_TESTS)
