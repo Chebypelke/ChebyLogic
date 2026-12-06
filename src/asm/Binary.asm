@@ -1,0 +1,12 @@
+section .text
+
+global ChebyLogic_Gates_AND
+global ChebyLogic_Gates_NAND
+global ChebyLogic_Gates_OR
+global ChebyLogic_Gates_NOR
+global ChebyLogic_Gates_XOR
+global ChebyLogic_Gates_XNOR
+global ChebyLogic_Gates_IMPLIES
+global ChebyLogic_Gates_CONVERSE
+global ChebyLogic_Gates_CONVERSE_NIMPLY
+global ChebyLogic_Gates_NIMPLY

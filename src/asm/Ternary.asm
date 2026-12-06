@@ -1,0 +1,10 @@
+section .text
+
+global ChebyLogic_Gates_AND3
+global ChebyLogic_Gates_NAND3
+global ChebyLogic_Gates_OR3
+global ChebyLogic_Gates_NOR3
+global ChebyLogic_Gates_XOR3
+global ChebyLogic_Gates_XNOR3
+global ChebyLogic_Gates_MAJORITY
+global ChebyLogic_Gates_MUX
