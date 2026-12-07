@@ -48,6 +48,16 @@ jobs:
             build/test-results.txt
           if-no-files-found: warn
           retention-days: 14
+  
+      - name: Upload ASM library
+        if: success()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ChebyLogic-ASM-${{github.sha}}
+          path: build/libChebyLogic_ASM.a
+          if-no-files-found: error
+          retention-days: 1
+  
   attach-release-assets:
     needs: build 
     if: github.event_name == 'release'
@@ -61,6 +71,12 @@ jobs:
         with:
           name: ChebyLogic-${{github.sha}}
           path: dist/tests
+
+      - name: Download ASM library
+        uses: actions/download-artifact@v5
+        with:
+          name: ChebyLogic-ASM-${{github.sha}}
+          path: release-assets
 
       - name: Package release archives
         run: |
