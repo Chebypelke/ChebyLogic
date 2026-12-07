@@ -1,4 +1,3 @@
-#include "ChebyLogic/detail/Ternary-inl.hpp"
 #include <ChebyLogic/Gates/Ternary.hpp>
 
 #include <cassert>

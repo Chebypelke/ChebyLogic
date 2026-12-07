@@ -61,7 +61,7 @@ if(CHEBYLOGIC_ASM)
     add_library(ChebyLogic_ASM STATIC
         src/asm/Nullary.asm 
         src/asm/Unary.asm
-        #src/asm/Binary.asm
+        src/asm/Binary.asm
         #src/asm/Ternary.asm
     )
     target_link_libraries(ChebyLogic_ASM
@@ -74,7 +74,7 @@ if(CHEBYLOGIC_ASM)
         set(CHEBYLOGIC_ASM_TESTS_LIST
             ASM_NullaryTests
             ASM_UnaryTests
-            #ASM_BinaryTests
+            ASM_BinaryTests
             #ASM_TernaryTests
         )
 

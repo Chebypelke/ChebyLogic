@@ -1,17 +1,15 @@
+#include <ChebyLogic/ASM/Gates/Unary.hpp>
+
 #include <cassert>
 
-extern "C"
-{
-    bool ChebyLogic_Gates_NOT(bool a);
-    bool ChebyLogic_Gates_BUFFER(bool a);
-}
+using namespace ChebyLogic::ASM::Gates::Unary;
 
 // Runtime tests
 
 int main()
 {
-    assert(ChebyLogic_Gates_NOT(true) == false);
-    assert(ChebyLogic_Gates_NOT(false) == true);   
-    assert(ChebyLogic_Gates_BUFFER(true) == true);
-    assert(ChebyLogic_Gates_BUFFER(false) == false);
+    assert(NOT(true) == false);
+    assert(NOT(false) == true);   
+    assert(BUFFER(true) == true);
+    assert(BUFFER(false) == false);
 }

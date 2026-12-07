@@ -1,15 +1,13 @@
+#include <ChebyLogic/ASM/Gates/Nullary.hpp>
+
 #include <cassert>
 
-extern "C"
-{
-    bool ChebyLogic_Gates_TRUE();
-    bool ChebyLogic_Gates_FALSE();
-}
+using namespace ChebyLogic::ASM::Gates::Nullary;
 
 // Runtime tests
 
 int main()
 {
-    assert(ChebyLogic_Gates_TRUE() == true);
-    assert(ChebyLogic_Gates_FALSE() == false);
+    assert(TRUE() == true);
+    assert(FALSE() == false);
 }

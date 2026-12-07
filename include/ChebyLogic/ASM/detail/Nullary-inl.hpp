@@ -1,6 +1,6 @@
 #pragma once 
 
-namespace ChebyLogic::ASM::Gates::Unary 
+namespace ChebyLogic::ASM::Gates::Nullary 
 {
     extern "C"
     {
