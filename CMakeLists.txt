@@ -62,7 +62,7 @@ if(CHEBYLOGIC_ASM)
         src/asm/Nullary.asm 
         src/asm/Unary.asm
         src/asm/Binary.asm
-        #src/asm/Ternary.asm
+        src/asm/Ternary.asm
     )
     target_link_libraries(ChebyLogic_ASM
         PUBLIC
@@ -75,7 +75,7 @@ if(CHEBYLOGIC_ASM)
             ASM_NullaryTests
             ASM_UnaryTests
             ASM_BinaryTests
-            #ASM_TernaryTests
+            ASM_TernaryTests
         )
 
         foreach(test_name IN LISTS CHEBYLOGIC_ASM_TESTS_LIST)
