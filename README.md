@@ -36,9 +36,37 @@ ChebyLogic/
 │   └── asm/
 ├── tests/
 │   └── asm/
-├── LICENCE
+├── LICENSE
 ├── README.md
 └── CMakeLists.txt
+```
+
+## Build from source
+
+### Clone repo
+
+```bash
+git clone https://github.com/Chebypelke/ChebyLogic.git
+```
+
+### Build options
+
+Build ASM backend:
+```bash
+cmake -B build -DCHEBYLOGIC_ASM=ON -DCHEBYLOGIC_ASM_TESTS=OFF -DCHEBYLOGIC_BUILD_TESTS=OFF
+cmake --build build -j$(nproc)
+```
+
+Build ASM backend with testers:
+```bash
+cmake -B build -DCHEBYLOGIC_ASM=ON -DCHEBYLOGIC_ASM_TESTS=ON -DCHEBYLOGIC_BUILD_TESTS=OFF
+cmake --build build -j$(nproc)
+```
+
+Full build:
+```bash
+cmake -B build -DCHEBYLOGIC_ASM=ON -DCHEBYLOGIC_ASM_TESTS=ON -DCHEBYLOGIC_BUILD_TESTS=ON
+cmake --build build -j$(nproc)
 ```
 
 ## Licence
