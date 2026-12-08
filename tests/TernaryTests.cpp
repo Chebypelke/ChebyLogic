@@ -1,4 +1,3 @@
-#include "ChebyLogic/detail/Ternary-inl.hpp"
 #include <ChebyLogic/Gates/Ternary.hpp>
 
 #include <cassert>
@@ -6,7 +5,6 @@
 using namespace ChebyLogic::Gates::Ternary;
 
 // Compile-time tests
-
 
 static_assert(AND3(0, 0, 0) == 0);
 static_assert(AND3(0, 0, 1) == 0);
