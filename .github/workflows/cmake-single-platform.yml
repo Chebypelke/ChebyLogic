@@ -84,7 +84,7 @@ jobs:
           mkdir -p staging/ChebyLogic
           cp -r include staging/ChebyLogic/
           [ -f README.md ] && cp README.md staging/ChebyLogic/
-          [ -f LICENCE ] && cp LICENCE staging/ChebyLogic/
+          [ -f LICENSE ] && cp LICENSE staging/ChebyLogic/
           tar -czf release-assets/ChebyLogic-${{github.ref_name}}-headers.tar.gz -C staging ChebyLogic
           (cd staging && zip -rq ../release-assets/ChebyLogic-${{github.ref_name}}-headers.zip ChebyLogic)
           tar -czf release-assets/ChebyLogic-${{github.ref_name}}-tests-linux.tar.gz -C dist/tests .
