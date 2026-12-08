@@ -1,3 +1,4 @@
+#include "ChebyLogic/detail/Ternary-inl.hpp"
 #include <ChebyLogic/Gates/Ternary.hpp>
 
 #include <cassert>
@@ -6,151 +7,458 @@ using namespace ChebyLogic::Gates::Ternary;
 
 // Compile-time tests
 
-static_assert(AND3(false, false, false) == false);
-static_assert(AND3(false, false, true) == false);
-static_assert(AND3(false, true, false) == false);
-static_assert(AND3(false, true, true) == false);
-static_assert(AND3(true, false, false) == false);
-static_assert(AND3(true, false, true) == false);
-static_assert(AND3(true, true, false) == false);
-static_assert(AND3(true, true, true) == true);
 
-static_assert(NAND3(false, false, false) == true);
-static_assert(NAND3(false, false, true) == true);
-static_assert(NAND3(false, true, false) == true);
-static_assert(NAND3(false, true, true) == true);
-static_assert(NAND3(true, false, false) == true);
-static_assert(NAND3(true, false, true) == true);
-static_assert(NAND3(true, true, false) == true);
-static_assert(NAND3(true, true, true) == false);
+static_assert(AND3(0, 0, 0) == 0);
+static_assert(AND3(0, 0, 1) == 0);
+static_assert(AND3(0, 1, 0) == 0);
+static_assert(AND3(0, 1, 1) == 0);
+static_assert(AND3(1, 0, 0) == 0);
+static_assert(AND3(1, 0, 1) == 0);
+static_assert(AND3(1, 1, 0) == 0);
+static_assert(AND3(1, 1, 1) == 1);
 
-static_assert(OR3(false, false, false) == false);
-static_assert(OR3(false, false, true) == true);
-static_assert(OR3(false, true, false) == true);
-static_assert(OR3(false, true, true) == true);
-static_assert(OR3(true, false, false) == true);
-static_assert(OR3(true, false, true) == true);
-static_assert(OR3(true, true, false) == true);
-static_assert(OR3(true, true, true) == true);
+static_assert(NAND3(0, 0, 0) == 1);
+static_assert(NAND3(0, 0, 1) == 1);
+static_assert(NAND3(0, 1, 0) == 1);
+static_assert(NAND3(0, 1, 1) == 1);
+static_assert(NAND3(1, 0, 0) == 1);
+static_assert(NAND3(1, 0, 1) == 1);
+static_assert(NAND3(1, 1, 0) == 1);
+static_assert(NAND3(1, 1, 1) == 0);
 
-static_assert(NOR3(false, false, false) == true);
-static_assert(NOR3(false, false, true) == false);
-static_assert(NOR3(false, true, false) == false);
-static_assert(NOR3(false, true, true) == false);
-static_assert(NOR3(true, false, false) == false);
-static_assert(NOR3(true, false, true) == false);
-static_assert(NOR3(true, true, false) == false);
-static_assert(NOR3(true, true, true) == false);
+static_assert(OR3(0, 0, 0) == 0);
+static_assert(OR3(0, 0, 1) == 1);
+static_assert(OR3(0, 1, 0) == 1);
+static_assert(OR3(0, 1, 1) == 1);
+static_assert(OR3(1, 0, 0) == 1);
+static_assert(OR3(1, 0, 1) == 1);
+static_assert(OR3(1, 1, 0) == 1);
+static_assert(OR3(1, 1, 1) == 1);
 
-static_assert(XOR3(false, false, false) == false);
-static_assert(XOR3(false, false, true) == true);
-static_assert(XOR3(false, true, false) == true);
-static_assert(XOR3(false, true, true) == false);
-static_assert(XOR3(true, false, false) == true);
-static_assert(XOR3(true, false, true) == false);
-static_assert(XOR3(true, true, false) == false);
-static_assert(XOR3(true, true, true) == true);
+static_assert(NOR3(0, 0, 0) == 1);
+static_assert(NOR3(0, 0, 1) == 0);
+static_assert(NOR3(0, 1, 0) == 0);
+static_assert(NOR3(0, 1, 1) == 0);
+static_assert(NOR3(1, 0, 0) == 0);
+static_assert(NOR3(1, 0, 1) == 0);
+static_assert(NOR3(1, 1, 0) == 0);
+static_assert(NOR3(1, 1, 1) == 0);
 
-static_assert(XNOR3(false, false, false) == true);
-static_assert(XNOR3(false, false, true) == false);
-static_assert(XNOR3(false, true, false) == false);
-static_assert(XNOR3(false, true, true) == true);
-static_assert(XNOR3(true, false, false) == false);
-static_assert(XNOR3(true, false, true) == true);
-static_assert(XNOR3(true, true, false) == true);
-static_assert(XNOR3(true, true, true) == false);
+static_assert(XOR3(0, 0, 0) == 0);
+static_assert(XOR3(0, 0, 1) == 1);
+static_assert(XOR3(0, 1, 0) == 1);
+static_assert(XOR3(0, 1, 1) == 0);
+static_assert(XOR3(1, 0, 0) == 1);
+static_assert(XOR3(1, 0, 1) == 0);
+static_assert(XOR3(1, 1, 0) == 0);
+static_assert(XOR3(1, 1, 1) == 1);
 
-static_assert(MAJORITY(false, false, false) == false);
-static_assert(MAJORITY(false, false, true) == false);
-static_assert(MAJORITY(false, true, false) == false);
-static_assert(MAJORITY(false, true, true) == true);
-static_assert(MAJORITY(true, false, false) == false);
-static_assert(MAJORITY(true, false, true) == true);
-static_assert(MAJORITY(true, true, false) == true);
-static_assert(MAJORITY(true, true, true) == true);
+static_assert(XNOR3(0, 0, 0) == 1);
+static_assert(XNOR3(0, 0, 1) == 0);
+static_assert(XNOR3(0, 1, 0) == 0);
+static_assert(XNOR3(0, 1, 1) == 1);
+static_assert(XNOR3(1, 0, 0) == 0);
+static_assert(XNOR3(1, 0, 1) == 1);
+static_assert(XNOR3(1, 1, 0) == 1);
+static_assert(XNOR3(1, 1, 1) == 0);
 
-static_assert(MUX(false, false, false) == false);
-static_assert(MUX(false, false, true) == false);
-static_assert(MUX(false, true, false) == false);
-static_assert(MUX(false, true, true) == true);
-static_assert(MUX(true, false, false) == true);
-static_assert(MUX(true, false, true) == false);
-static_assert(MUX(true, true, false) == true);
-static_assert(MUX(true, true, true) == true);
+static_assert(MAJORITY(0, 0, 0) == 0);
+static_assert(MAJORITY(0, 0, 1) == 0);
+static_assert(MAJORITY(0, 1, 0) == 0);
+static_assert(MAJORITY(0, 1, 1) == 1);
+static_assert(MAJORITY(1, 0, 0) == 0);
+static_assert(MAJORITY(1, 0, 1) == 1);
+static_assert(MAJORITY(1, 1, 0) == 1);
+static_assert(MAJORITY(1, 1, 1) == 1);
+
+static_assert(MINORITY(0, 0, 0) == 1);
+static_assert(MINORITY(0, 0, 1) == 1);
+static_assert(MINORITY(0, 1, 0) == 1);
+static_assert(MINORITY(0, 1, 1) == 0);
+static_assert(MINORITY(1, 0, 0) == 1);
+static_assert(MINORITY(1, 0, 1) == 0);
+static_assert(MINORITY(1, 1, 0) == 0);
+static_assert(MINORITY(1, 1, 1) == 0);
+
+static_assert(MUX(0, 0, 0) == 0);
+static_assert(MUX(0, 0, 1) == 0);
+static_assert(MUX(0, 1, 0) == 0);
+static_assert(MUX(0, 1, 1) == 1);
+static_assert(MUX(1, 0, 0) == 1);
+static_assert(MUX(1, 0, 1) == 0);
+static_assert(MUX(1, 1, 0) == 1);
+static_assert(MUX(1, 1, 1) == 1);
+
+static_assert(NMUX(0, 0, 0) == 1);
+static_assert(NMUX(0, 0, 1) == 1);
+static_assert(NMUX(0, 1, 0) == 1);
+static_assert(NMUX(0, 1, 1) == 0);
+static_assert(NMUX(1, 0, 0) == 0);
+static_assert(NMUX(1, 0, 1) == 1);
+static_assert(NMUX(1, 1, 0) == 0);
+static_assert(NMUX(1, 1, 1) == 0);
+
+static_assert(CH(0, 0, 0) == 0);
+static_assert(CH(0, 0, 1) == 0);
+static_assert(CH(0, 1, 0) == 0);
+static_assert(CH(0, 1, 1) == 1);
+static_assert(CH(1, 0, 0) == 1);
+static_assert(CH(1, 0, 1) == 0);
+static_assert(CH(1, 1, 0) == 1);
+static_assert(CH(1, 1, 1) == 1);
+
+static_assert(MUX_INV_A(0, 0, 0) == 1);
+static_assert(MUX_INV_A(0, 0, 1) == 0);
+static_assert(MUX_INV_A(0, 1, 0) == 1);
+static_assert(MUX_INV_A(0, 1, 1) == 1);
+static_assert(MUX_INV_A(1, 0, 0) == 0);
+static_assert(MUX_INV_A(1, 0, 1) == 0);
+static_assert(MUX_INV_A(1, 1, 0) == 0);
+static_assert(MUX_INV_A(1, 1, 1) == 1);
+
+static_assert(MUX_INV_B(0, 0, 0) == 0);
+static_assert(MUX_INV_B(0, 0, 1) == 1);
+static_assert(MUX_INV_B(0, 1, 0) == 0);
+static_assert(MUX_INV_B(0, 1, 1) == 0);
+static_assert(MUX_INV_B(1, 0, 0) == 1);
+static_assert(MUX_INV_B(1, 0, 1) == 1);
+static_assert(MUX_INV_B(1, 1, 0) == 1);
+static_assert(MUX_INV_B(1, 1, 1) == 0);
+
+static_assert(AO21(0, 0, 0) == 0);
+static_assert(AO21(0, 0, 1) == 1);
+static_assert(AO21(0, 1, 0) == 0);
+static_assert(AO21(0, 1, 1) == 1);
+static_assert(AO21(1, 0, 0) == 0);
+static_assert(AO21(1, 0, 1) == 1);
+static_assert(AO21(1, 1, 0) == 1);
+static_assert(AO21(1, 1, 1) == 1);
+
+static_assert(AOI21(0, 0, 0) == 1);
+static_assert(AOI21(0, 0, 1) == 0);
+static_assert(AOI21(0, 1, 0) == 1);
+static_assert(AOI21(0, 1, 1) == 0);
+static_assert(AOI21(1, 0, 0) == 1);
+static_assert(AOI21(1, 0, 1) == 0);
+static_assert(AOI21(1, 1, 0) == 0);
+static_assert(AOI21(1, 1, 1) == 0);
+
+static_assert(OA21(0, 0, 0) == 0);
+static_assert(OA21(0, 0, 1) == 0);
+static_assert(OA21(0, 1, 0) == 0);
+static_assert(OA21(0, 1, 1) == 1);
+static_assert(OA21(1, 0, 0) == 0);
+static_assert(OA21(1, 0, 1) == 1);
+static_assert(OA21(1, 1, 0) == 0);
+static_assert(OA21(1, 1, 1) == 1);
+
+static_assert(OAI21(0, 0, 0) == 1);
+static_assert(OAI21(0, 0, 1) == 1);
+static_assert(OAI21(0, 1, 0) == 1);
+static_assert(OAI21(0, 1, 1) == 0);
+static_assert(OAI21(1, 0, 0) == 1);
+static_assert(OAI21(1, 0, 1) == 0);
+static_assert(OAI21(1, 1, 0) == 1);
+static_assert(OAI21(1, 1, 1) == 0);
+
+static_assert(AXO21(0, 0, 0) == 0);
+static_assert(AXO21(0, 0, 1) == 1);
+static_assert(AXO21(0, 1, 0) == 0);
+static_assert(AXO21(0, 1, 1) == 1);
+static_assert(AXO21(1, 0, 0) == 0);
+static_assert(AXO21(1, 0, 1) == 1);
+static_assert(AXO21(1, 1, 0) == 1);
+static_assert(AXO21(1, 1, 1) == 0);
+
+static_assert(AXOI21(0, 0, 0) == 1);
+static_assert(AXOI21(0, 0, 1) == 0);
+static_assert(AXOI21(0, 1, 0) == 1);
+static_assert(AXOI21(0, 1, 1) == 0);
+static_assert(AXOI21(1, 0, 0) == 1);
+static_assert(AXOI21(1, 0, 1) == 0);
+static_assert(AXOI21(1, 1, 0) == 0);
+static_assert(AXOI21(1, 1, 1) == 1);
+
+static_assert(OXO21(0, 0, 0) == 0);
+static_assert(OXO21(0, 0, 1) == 1);
+static_assert(OXO21(0, 1, 0) == 1);
+static_assert(OXO21(0, 1, 1) == 0);
+static_assert(OXO21(1, 0, 0) == 1);
+static_assert(OXO21(1, 0, 1) == 0);
+static_assert(OXO21(1, 1, 0) == 1);
+static_assert(OXO21(1, 1, 1) == 0);
+
+static_assert(OXOI21(0, 0, 0) == 1);
+static_assert(OXOI21(0, 0, 1) == 0);
+static_assert(OXOI21(0, 1, 0) == 0);
+static_assert(OXOI21(0, 1, 1) == 1);
+static_assert(OXOI21(1, 0, 0) == 0);
+static_assert(OXOI21(1, 0, 1) == 1);
+static_assert(OXOI21(1, 1, 0) == 0);
+static_assert(OXOI21(1, 1, 1) == 1);
+
+static_assert(XAO21(0, 0, 0) == 0);
+static_assert(XAO21(0, 0, 1) == 0);
+static_assert(XAO21(0, 1, 0) == 0);
+static_assert(XAO21(0, 1, 1) == 1);
+static_assert(XAO21(1, 0, 0) == 0);
+static_assert(XAO21(1, 0, 1) == 1);
+static_assert(XAO21(1, 1, 0) == 0);
+static_assert(XAO21(1, 1, 1) == 0);
+
+static_assert(XAOI21(0, 0, 0) == 1);
+static_assert(XAOI21(0, 0, 1) == 1);
+static_assert(XAOI21(0, 1, 0) == 1);
+static_assert(XAOI21(0, 1, 1) == 0);
+static_assert(XAOI21(1, 0, 0) == 1);
+static_assert(XAOI21(1, 0, 1) == 0);
+static_assert(XAOI21(1, 1, 0) == 1);
+static_assert(XAOI21(1, 1, 1) == 1);
+
+static_assert(XOO21(0, 0, 0) == 0);
+static_assert(XOO21(0, 0, 1) == 1);
+static_assert(XOO21(0, 1, 0) == 1);
+static_assert(XOO21(0, 1, 1) == 1);
+static_assert(XOO21(1, 0, 0) == 1);
+static_assert(XOO21(1, 0, 1) == 1);
+static_assert(XOO21(1, 1, 0) == 0);
+static_assert(XOO21(1, 1, 1) == 1);
+
+static_assert(XOOI21(0, 0, 0) == 1);
+static_assert(XOOI21(0, 0, 1) == 0);
+static_assert(XOOI21(0, 1, 0) == 0);
+static_assert(XOOI21(0, 1, 1) == 0);
+static_assert(XOOI21(1, 0, 0) == 0);
+static_assert(XOOI21(1, 0, 1) == 0);
+static_assert(XOOI21(1, 1, 0) == 1);
+static_assert(XOOI21(1, 1, 1) == 0);
 
 // Runtime tests
 
 int main()
 {
-    assert(AND3(false, false, false) == false);
-    assert(AND3(false, false, true) == false);
-    assert(AND3(false, true, false) == false);
-    assert(AND3(false, true, true) == false);
-    assert(AND3(true, false, false) == false);
-    assert(AND3(true, false, true) == false);
-    assert(AND3(true, true, false) == false);
-    assert(AND3(true, true, true) == true);
+    assert(AND3(0, 0, 0) == 0);
+    assert(AND3(0, 0, 1) == 0);
+    assert(AND3(0, 1, 0) == 0);
+    assert(AND3(0, 1, 1) == 0);
+    assert(AND3(1, 0, 0) == 0);
+    assert(AND3(1, 0, 1) == 0);
+    assert(AND3(1, 1, 0) == 0);
+    assert(AND3(1, 1, 1) == 1);
 
-    assert(NAND3(false, false, false) == true);
-    assert(NAND3(false, false, true) == true);
-    assert(NAND3(false, true, false) == true);
-    assert(NAND3(false, true, true) == true);
-    assert(NAND3(true, false, false) == true);
-    assert(NAND3(true, false, true) == true);
-    assert(NAND3(true, true, false) == true);
-    assert(NAND3(true, true, true) == false);
+    assert(NAND3(0, 0, 0) == 1);
+    assert(NAND3(0, 0, 1) == 1);
+    assert(NAND3(0, 1, 0) == 1);
+    assert(NAND3(0, 1, 1) == 1);
+    assert(NAND3(1, 0, 0) == 1);
+    assert(NAND3(1, 0, 1) == 1);
+    assert(NAND3(1, 1, 0) == 1);
+    assert(NAND3(1, 1, 1) == 0);
 
-    assert(OR3(false, false, false) == false);
-    assert(OR3(false, false, true) == true);
-    assert(OR3(false, true, false) == true);
-    assert(OR3(false, true, true) == true);
-    assert(OR3(true, false, false) == true);
-    assert(OR3(true, false, true) == true);
-    assert(OR3(true, true, false) == true);
-    assert(OR3(true, true, true) == true);
+    assert(OR3(0, 0, 0) == 0);
+    assert(OR3(0, 0, 1) == 1);
+    assert(OR3(0, 1, 0) == 1);
+    assert(OR3(0, 1, 1) == 1);
+    assert(OR3(1, 0, 0) == 1);
+    assert(OR3(1, 0, 1) == 1);
+    assert(OR3(1, 1, 0) == 1);
+    assert(OR3(1, 1, 1) == 1);
 
-    assert(NOR3(false, false, false) == true);
-    assert(NOR3(false, false, true) == false);
-    assert(NOR3(false, true, false) == false);
-    assert(NOR3(false, true, true) == false);
-    assert(NOR3(true, false, false) == false);
-    assert(NOR3(true, false, true) == false);
-    assert(NOR3(true, true, false) == false);
-    assert(NOR3(true, true, true) == false);
+    assert(NOR3(0, 0, 0) == 1);
+    assert(NOR3(0, 0, 1) == 0);
+    assert(NOR3(0, 1, 0) == 0);
+    assert(NOR3(0, 1, 1) == 0);
+    assert(NOR3(1, 0, 0) == 0);
+    assert(NOR3(1, 0, 1) == 0);
+    assert(NOR3(1, 1, 0) == 0);
+    assert(NOR3(1, 1, 1) == 0);
 
-    assert(XOR3(false, false, false) == false);
-    assert(XOR3(false, false, true) == true);
-    assert(XOR3(false, true, false) == true);
-    assert(XOR3(false, true, true) == false);
-    assert(XOR3(true, false, false) == true);
-    assert(XOR3(true, false, true) == false);
-    assert(XOR3(true, true, false) == false);
-    assert(XOR3(true, true, true) == true);
+    assert(XOR3(0, 0, 0) == 0);
+    assert(XOR3(0, 0, 1) == 1);
+    assert(XOR3(0, 1, 0) == 1);
+    assert(XOR3(0, 1, 1) == 0);
+    assert(XOR3(1, 0, 0) == 1);
+    assert(XOR3(1, 0, 1) == 0);
+    assert(XOR3(1, 1, 0) == 0);
+    assert(XOR3(1, 1, 1) == 1);
 
-    assert(XNOR3(false, false, false) == true);
-    assert(XNOR3(false, false, true) == false);
-    assert(XNOR3(false, true, false) == false);
-    assert(XNOR3(false, true, true) == true);
-    assert(XNOR3(true, false, false) == false);
-    assert(XNOR3(true, false, true) == true);
-    assert(XNOR3(true, true, false) == true);
-    assert(XNOR3(true, true, true) == false);
+    assert(XNOR3(0, 0, 0) == 1);
+    assert(XNOR3(0, 0, 1) == 0);
+    assert(XNOR3(0, 1, 0) == 0);
+    assert(XNOR3(0, 1, 1) == 1);
+    assert(XNOR3(1, 0, 0) == 0);
+    assert(XNOR3(1, 0, 1) == 1);
+    assert(XNOR3(1, 1, 0) == 1);
+    assert(XNOR3(1, 1, 1) == 0);
 
-    assert(MAJORITY(false, false, false) == false);
-    assert(MAJORITY(false, false, true) == false);
-    assert(MAJORITY(false, true, false) == false);
-    assert(MAJORITY(false, true, true) == true);
-    assert(MAJORITY(true, false, false) == false);
-    assert(MAJORITY(true, false, true) == true);
-    assert(MAJORITY(true, true, false) == true);
-    assert(MAJORITY(true, true, true) == true);
+    assert(MAJORITY(0, 0, 0) == 0);
+    assert(MAJORITY(0, 0, 1) == 0);
+    assert(MAJORITY(0, 1, 0) == 0);
+    assert(MAJORITY(0, 1, 1) == 1);
+    assert(MAJORITY(1, 0, 0) == 0);
+    assert(MAJORITY(1, 0, 1) == 1);
+    assert(MAJORITY(1, 1, 0) == 1);
+    assert(MAJORITY(1, 1, 1) == 1);
 
-    assert(MUX(false, false, false) == false);
-    assert(MUX(false, false, true) == false);
-    assert(MUX(false, true, false) == false);
-    assert(MUX(false, true, true) == true);
-    assert(MUX(true, false, false) == true);
-    assert(MUX(true, false, true) == false);
-    assert(MUX(true, true, false) == true);
-    assert(MUX(true, true, true) == true);
+    assert(MINORITY(0, 0, 0) == 1);
+    assert(MINORITY(0, 0, 1) == 1);
+    assert(MINORITY(0, 1, 0) == 1);
+    assert(MINORITY(0, 1, 1) == 0);
+    assert(MINORITY(1, 0, 0) == 1);
+    assert(MINORITY(1, 0, 1) == 0);
+    assert(MINORITY(1, 1, 0) == 0);
+    assert(MINORITY(1, 1, 1) == 0);
+
+    assert(MUX(0, 0, 0) == 0);
+    assert(MUX(0, 0, 1) == 0);
+    assert(MUX(0, 1, 0) == 0);
+    assert(MUX(0, 1, 1) == 1);
+    assert(MUX(1, 0, 0) == 1);
+    assert(MUX(1, 0, 1) == 0);
+    assert(MUX(1, 1, 0) == 1);
+    assert(MUX(1, 1, 1) == 1);
+
+    assert(NMUX(0, 0, 0) == 1);
+    assert(NMUX(0, 0, 1) == 1);
+    assert(NMUX(0, 1, 0) == 1);
+    assert(NMUX(0, 1, 1) == 0);
+    assert(NMUX(1, 0, 0) == 0);
+    assert(NMUX(1, 0, 1) == 1);
+    assert(NMUX(1, 1, 0) == 0);
+    assert(NMUX(1, 1, 1) == 0);
+
+    assert(CH(0, 0, 0) == 0);
+    assert(CH(0, 0, 1) == 0);
+    assert(CH(0, 1, 0) == 0);
+    assert(CH(0, 1, 1) == 1);
+    assert(CH(1, 0, 0) == 1);
+    assert(CH(1, 0, 1) == 0);
+    assert(CH(1, 1, 0) == 1);
+    assert(CH(1, 1, 1) == 1);
+
+    assert(MUX_INV_A(0, 0, 0) == 1);
+    assert(MUX_INV_A(0, 0, 1) == 0);
+    assert(MUX_INV_A(0, 1, 0) == 1);
+    assert(MUX_INV_A(0, 1, 1) == 1);
+    assert(MUX_INV_A(1, 0, 0) == 0);
+    assert(MUX_INV_A(1, 0, 1) == 0);
+    assert(MUX_INV_A(1, 1, 0) == 0);
+    assert(MUX_INV_A(1, 1, 1) == 1);
+
+    assert(MUX_INV_B(0, 0, 0) == 0);
+    assert(MUX_INV_B(0, 0, 1) == 1);
+    assert(MUX_INV_B(0, 1, 0) == 0);
+    assert(MUX_INV_B(0, 1, 1) == 0);
+    assert(MUX_INV_B(1, 0, 0) == 1);
+    assert(MUX_INV_B(1, 0, 1) == 1);
+    assert(MUX_INV_B(1, 1, 0) == 1);
+    assert(MUX_INV_B(1, 1, 1) == 0);
+
+    assert(AO21(0, 0, 0) == 0);
+    assert(AO21(0, 0, 1) == 1);
+    assert(AO21(0, 1, 0) == 0);
+    assert(AO21(0, 1, 1) == 1);
+    assert(AO21(1, 0, 0) == 0);
+    assert(AO21(1, 0, 1) == 1);
+    assert(AO21(1, 1, 0) == 1);
+    assert(AO21(1, 1, 1) == 1);
+
+    assert(AOI21(0, 0, 0) == 1);
+    assert(AOI21(0, 0, 1) == 0);
+    assert(AOI21(0, 1, 0) == 1);
+    assert(AOI21(0, 1, 1) == 0);
+    assert(AOI21(1, 0, 0) == 1);
+    assert(AOI21(1, 0, 1) == 0);
+    assert(AOI21(1, 1, 0) == 0);
+    assert(AOI21(1, 1, 1) == 0);
+
+    assert(OA21(0, 0, 0) == 0);
+    assert(OA21(0, 0, 1) == 0);
+    assert(OA21(0, 1, 0) == 0);
+    assert(OA21(0, 1, 1) == 1);
+    assert(OA21(1, 0, 0) == 0);
+    assert(OA21(1, 0, 1) == 1);
+    assert(OA21(1, 1, 0) == 0);
+    assert(OA21(1, 1, 1) == 1);
+
+    assert(OAI21(0, 0, 0) == 1);
+    assert(OAI21(0, 0, 1) == 1);
+    assert(OAI21(0, 1, 0) == 1);
+    assert(OAI21(0, 1, 1) == 0);
+    assert(OAI21(1, 0, 0) == 1);
+    assert(OAI21(1, 0, 1) == 0);
+    assert(OAI21(1, 1, 0) == 1);
+    assert(OAI21(1, 1, 1) == 0);
+
+    assert(AXO21(0, 0, 0) == 0);
+    assert(AXO21(0, 0, 1) == 1);
+    assert(AXO21(0, 1, 0) == 0);
+    assert(AXO21(0, 1, 1) == 1);
+    assert(AXO21(1, 0, 0) == 0);
+    assert(AXO21(1, 0, 1) == 1);
+    assert(AXO21(1, 1, 0) == 1);
+    assert(AXO21(1, 1, 1) == 0);
+
+    assert(AXOI21(0, 0, 0) == 1);
+    assert(AXOI21(0, 0, 1) == 0);
+    assert(AXOI21(0, 1, 0) == 1);
+    assert(AXOI21(0, 1, 1) == 0);
+    assert(AXOI21(1, 0, 0) == 1);
+    assert(AXOI21(1, 0, 1) == 0);
+    assert(AXOI21(1, 1, 0) == 0);
+    assert(AXOI21(1, 1, 1) == 1);
+
+    assert(OXO21(0, 0, 0) == 0);
+    assert(OXO21(0, 0, 1) == 1);
+    assert(OXO21(0, 1, 0) == 1);
+    assert(OXO21(0, 1, 1) == 0);
+    assert(OXO21(1, 0, 0) == 1);
+    assert(OXO21(1, 0, 1) == 0);
+    assert(OXO21(1, 1, 0) == 1);
+    assert(OXO21(1, 1, 1) == 0);
+
+    assert(OXOI21(0, 0, 0) == 1);
+    assert(OXOI21(0, 0, 1) == 0);
+    assert(OXOI21(0, 1, 0) == 0);
+    assert(OXOI21(0, 1, 1) == 1);
+    assert(OXOI21(1, 0, 0) == 0);
+    assert(OXOI21(1, 0, 1) == 1);
+    assert(OXOI21(1, 1, 0) == 0);
+    assert(OXOI21(1, 1, 1) == 1);
+
+    assert(XAO21(0, 0, 0) == 0);
+    assert(XAO21(0, 0, 1) == 0);
+    assert(XAO21(0, 1, 0) == 0);
+    assert(XAO21(0, 1, 1) == 1);
+    assert(XAO21(1, 0, 0) == 0);
+    assert(XAO21(1, 0, 1) == 1);
+    assert(XAO21(1, 1, 0) == 0);
+    assert(XAO21(1, 1, 1) == 0);
+
+    assert(XAOI21(0, 0, 0) == 1);
+    assert(XAOI21(0, 0, 1) == 1);
+    assert(XAOI21(0, 1, 0) == 1);
+    assert(XAOI21(0, 1, 1) == 0);
+    assert(XAOI21(1, 0, 0) == 1);
+    assert(XAOI21(1, 0, 1) == 0);
+    assert(XAOI21(1, 1, 0) == 1);
+    assert(XAOI21(1, 1, 1) == 1);
+
+    assert(XOO21(0, 0, 0) == 0);
+    assert(XOO21(0, 0, 1) == 1);
+    assert(XOO21(0, 1, 0) == 1);
+    assert(XOO21(0, 1, 1) == 1);
+    assert(XOO21(1, 0, 0) == 1);
+    assert(XOO21(1, 0, 1) == 1);
+    assert(XOO21(1, 1, 0) == 0);
+    assert(XOO21(1, 1, 1) == 1);
+
+    assert(XOOI21(0, 0, 0) == 1);
+    assert(XOOI21(0, 0, 1) == 0);
+    assert(XOOI21(0, 1, 0) == 0);
+    assert(XOOI21(0, 1, 1) == 0);
+    assert(XOOI21(1, 0, 0) == 0);
+    assert(XOOI21(1, 0, 1) == 0);
+    assert(XOOI21(1, 1, 0) == 1);
+    assert(XOOI21(1, 1, 1) == 0);
 }
