@@ -6,17 +6,17 @@ using namespace ChebyLogic::Gates::Unary;
 
 // Compile-time tests
 
-static_assert(NOT(true) == false);
-static_assert(NOT(false) == true);
-static_assert(BUFFER(true) == true);
-static_assert(BUFFER(false) == false);
+static_assert(NOT(1) == 0);
+static_assert(NOT(0) == 1);
+static_assert(BUFFER(1) == 1);
+static_assert(BUFFER(0) == 0);
 
 // Runtime tests
 
 int main()
 {
-    assert(NOT(true) == false);
-    assert(NOT(false) == true);   
-    assert(BUFFER(true) == true);
-    assert(BUFFER(false) == false);
+    assert(NOT(1) == 0);
+    assert(NOT(0) == 1);   
+    assert(BUFFER(1) == 1);
+    assert(BUFFER(0) == 0);
 }

@@ -6,13 +6,13 @@ using namespace ChebyLogic::Gates::Nullary;
 
 // Compile-time tests
 
-static_assert(TRUE == true);
-static_assert(FALSE == false);
+static_assert(TRUE == 1);
+static_assert(FALSE == 0);
 
 // Runtime tests
 
 int main()
 {
-    assert(TRUE == true);
-    assert(FALSE == false);
+    assert(TRUE == 1);
+    assert(FALSE == 0);
 }

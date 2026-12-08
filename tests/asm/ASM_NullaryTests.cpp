@@ -8,6 +8,6 @@ using namespace ChebyLogic::ASM::Gates::Nullary;
 
 int main()
 {
-    assert(TRUE() == true);
-    assert(FALSE() == false);
+    assert(TRUE() == 1);
+    assert(FALSE() == 0);
 }

@@ -8,53 +8,53 @@ using namespace ChebyLogic::ASM::Gates::Binary;
 
 int main()
 {
-    assert(AND(false, false) == false);
-    assert(AND(false, true) == false);
-    assert(AND(true, false) == false);
-    assert(AND(true, true) == true);
+    assert(AND(0, 0) == 0);
+    assert(AND(0, 1) == 0);
+    assert(AND(1, 0) == 0);
+    assert(AND(1, 1) == 1);
 
-    assert(NAND(false, false) == true);
-    assert(NAND(false, true) == true);
-    assert(NAND(true, false) == true);
-    assert(NAND(true, true) == false);
+    assert(NAND(0, 0) == 1);
+    assert(NAND(0, 1) == 1);
+    assert(NAND(1, 0) == 1);
+    assert(NAND(1, 1) == 0);
 
-    assert(OR(false, false) == false);
-    assert(OR(false, true) == true);
-    assert(OR(true, false) == true);
-    assert(OR(true, true) == true);
+    assert(OR(0, 0) == 0);
+    assert(OR(0, 1) == 1);
+    assert(OR(1, 0) == 1);
+    assert(OR(1, 1) == 1);
 
-    assert(NOR(false, false) == true);
-    assert(NOR(false, true) == false);
-    assert(NOR(true, false) == false);
-    assert(NOR(true, true) == false);
+    assert(NOR(0, 0) == 1);
+    assert(NOR(0, 1) == 0);
+    assert(NOR(1, 0) == 0);
+    assert(NOR(1, 1) == 0);
 
-    assert(XOR(false, false) == false);
-    assert(XOR(false, true) == true);
-    assert(XOR(true, false) == true);
-    assert(XOR(true, true) == false);
+    assert(XOR(0, 0) == 0);
+    assert(XOR(0, 1) == 1);
+    assert(XOR(1, 0) == 1);
+    assert(XOR(1, 1) == 0);
 
-    assert(XNOR(false, false) == true);
-    assert(XNOR(false, true) == false);
-    assert(XNOR(true, false) == false);
-    assert(XNOR(true, true) == true);
+    assert(XNOR(0, 0) == 1);
+    assert(XNOR(0, 1) == 0);
+    assert(XNOR(1, 0) == 0);
+    assert(XNOR(1, 1) == 1);
 
-    assert(IMPLIES(false, false) == true);
-    assert(IMPLIES(false, true) == true);
-    assert(IMPLIES(true, false) == false);
-    assert(IMPLIES(true, true) == true);
+    assert(IMPLIES(0, 0) == 1);
+    assert(IMPLIES(0, 1) == 1);
+    assert(IMPLIES(1, 0) == 0);
+    assert(IMPLIES(1, 1) == 1);
 
-    assert(CONVERSE(false, false) == true);
-    assert(CONVERSE(false, true) == false);
-    assert(CONVERSE(true, false) == true);
-    assert(CONVERSE(true, true) == true);
+    assert(CONVERSE(0, 0) == 1);
+    assert(CONVERSE(0, 1) == 0);
+    assert(CONVERSE(1, 0) == 1);
+    assert(CONVERSE(1, 1) == 1);
 
-    assert(NIMPLY(false, false) == false);
-    assert(NIMPLY(false, true) == false);
-    assert(NIMPLY(true, false) == true);
-    assert(NIMPLY(true, true) == false);
+    assert(NIMPLY(0, 0) == 0);
+    assert(NIMPLY(0, 1) == 0);
+    assert(NIMPLY(1, 0) == 1);
+    assert(NIMPLY(1, 1) == 0);
 
-    assert(CONVERSE_NIMPLY(false, false) == false);
-    assert(CONVERSE_NIMPLY(false, true) == true);
-    assert(CONVERSE_NIMPLY(true, false) == false);
-    assert(CONVERSE_NIMPLY(true, true) == false);
+    assert(CONVERSE_NIMPLY(0, 0) == 0);
+    assert(CONVERSE_NIMPLY(0, 1) == 1);
+    assert(CONVERSE_NIMPLY(1, 0) == 0);
+    assert(CONVERSE_NIMPLY(1, 1) == 0);
 }

@@ -8,8 +8,8 @@ using namespace ChebyLogic::ASM::Gates::Unary;
 
 int main()
 {
-    assert(NOT(true) == false);
-    assert(NOT(false) == true);   
-    assert(BUFFER(true) == true);
-    assert(BUFFER(false) == false);
+    assert(NOT(1) == 0);
+    assert(NOT(0) == 1);   
+    assert(BUFFER(1) == 1);
+    assert(BUFFER(0) == 0);
 }
