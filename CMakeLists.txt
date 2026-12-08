@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.25)
 
 project(ChebyLogic
-    VERSION 0.4.0
+    VERSION 0.4.1
     DESCRIPTION "C++23 logic gates library with optional NASM backend"
     LANGUAGES CXX
 )
